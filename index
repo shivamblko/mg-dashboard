@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MG Voice Bot · Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F4F7; --card:#FFFFFF; --ink:#212530; --muted:#878D9A; --faint:#AAB0BC;
+    --line:#EEF0F4; --track:#F1F2F6;
+    --red:#F04A52; --red-dark:#E03B44; --red-tint:#FDEBEC; --red-soft:#FBD7D9;
+    --green:#2FB67D; --amber:#EFA63C;
+    --r:22px; --r2:15px;
+    --sh:0 6px 22px rgba(33,37,48,.05);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  .display{font-family:'Plus Jakarta Sans',sans-serif}
+  .app{display:flex;min-height:100vh;max-width:1500px;margin:0 auto}
+  /* sidebar */
+  .side{width:236px;flex:none;padding:24px 18px;display:flex;flex-direction:column;gap:26px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .blogo{width:42px;height:42px;border-radius:13px;background:var(--red);display:grid;place-items:center;color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(240,74,82,.35)}
+  .brand .bt{font-family:'Plus Jakarta Sans';font-weight:700;font-size:16px}
+  .brand .bs{font-size:11px;color:var(--muted)}
+  .company{background:var(--card);border-radius:var(--r2);padding:11px 13px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
+  .company .ci{width:32px;height:32px;border-radius:9px;background:var(--red-tint);display:grid;place-items:center;color:var(--red);font-weight:700;font-size:12px;font-family:'Plus Jakarta Sans'}
+  .company .cn{font-size:12.5px;font-weight:600;line-height:1.2}
+  .company .cl{font-size:10.5px;color:var(--faint)}
+  nav{display:flex;flex-direction:column;gap:4px}
+  .nlabel{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600;margin:0 0 6px 12px}
+  .nav-i{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;color:var(--muted);font-size:13.5px;font-weight:500;cursor:pointer}
+  .nav-i svg{width:19px;height:19px;flex:none}
+  .nav-i:hover{background:var(--card)}
+  .nav-i.on{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(240,74,82,.32)}
+  .side-card{margin-top:auto;background:var(--red);border-radius:var(--r2);padding:16px;color:#fff;box-shadow:0 8px 20px rgba(240,74,82,.3)}
+  .side-card .scn{font-family:'Plus Jakarta Sans';font-weight:800;font-size:26px}
+  .side-card .scl{font-size:11.5px;opacity:.92;margin-top:2px}
+  /* main */
+  .main{flex:1;padding:24px 26px 44px;min-width:0}
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .top h1{font-family:'Plus Jakarta Sans';font-size:23px;font-weight:700}
+  .top .sub{font-size:12.5px;color:var(--muted)}
+  .grow{flex:1}
+  .chip{background:var(--card);border-radius:11px;padding:9px 14px;font-size:12.5px;color:var(--muted);font-weight:500;box-shadow:var(--sh);display:inline-flex;align-items:center;gap:8px}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .chip.demo{background:var(--red-tint);color:var(--red-dark);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:16px}
+  .card{background:var(--card);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+  .card h3{font-family:'Plus Jakarta Sans';font-size:15px;font-weight:700}
+  .ch{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+  .ch .link{margin-left:auto;font-size:11.5px;color:var(--red);font-weight:600;cursor:pointer}
+  .eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-left:auto}
+  /* kpi */
+  .kpi{grid-column:span 3;display:flex;flex-direction:column}
+  .kpi .lbl{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:10px}
+  .kpi .val{font-family:'Plus Jakarta Sans';font-size:30px;font-weight:800;line-height:1;letter-spacing:-.01em}
+  .kpi .delta{font-size:11.5px;margin-top:9px;font-weight:600}
+  .up{color:var(--green)} .flat{color:var(--muted)}
+  .kpi .sub{font-size:10.5px;color:var(--faint);margin-top:5px;line-height:1.4}
+  .kpi .spark{margin-top:auto;padding-top:12px;height:30px;width:100%}
+  .kpi.red{background:var(--red);color:#fff;box-shadow:0 10px 26px rgba(240,74,82,.32)}
+  .kpi.red .lbl,.kpi.red .sub{color:rgba(255,255,255,.85)}
+  .kpi.red .delta{color:#fff}
+  .pill{display:inline-block;background:var(--red-tint);color:var(--red-dark);font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px}
+  .kpi.loc .city{font-family:'Plus Jakarta Sans';font-size:26px;font-weight:800;margin-top:2px}
+  /* funnel */
+  .frow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .flbl{width:160px;flex:none;text-align:right;font-size:12.5px;color:var(--muted)}
+  .fbar{height:30px;border-radius:9px;display:flex;align-items:center;padding:0 12px;min-width:60px}
+  .fbar .fv{font-size:12px;font-weight:700;color:#fff;font-family:'Plus Jakarta Sans'}
+  .fpct{font-size:11.5px;color:var(--faint);width:42px;font-weight:600}
+  /* legend / bars */
+  .legend{display:flex;flex-direction:column;gap:11px;font-size:12.5px}
+  .legend .li{display:flex;align-items:center;gap:10px}
+  .dot{width:11px;height:11px;border-radius:4px;flex:none}
+  .legend .ln{flex:1;color:var(--muted)} .legend .lv{font-weight:700;font-family:'Plus Jakarta Sans'}
+  .hbar-row{margin-bottom:13px}
+  .hbar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+  .hbar-top .n{color:var(--ink);font-weight:500} .hbar-top .v{color:var(--muted);font-weight:600}
+  .hbar{height:9px;border-radius:6px;background:var(--track);overflow:hidden}
+  .hbar i{display:block;height:100%;border-radius:6px;background:var(--red)}
+  .stat{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:0}
+  .stat .sn{font-size:12.5px;color:var(--muted)} .stat .sv{font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans'}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:0 12px 11px;font-weight:600}
+  td{padding:12px;border-top:1px solid var(--line)}
+  td.num{text-align:right;font-weight:600;font-family:'Plus Jakarta Sans'}
+  td .ctr{color:var(--muted)}
+  .tag{font-size:10.5px;font-weight:700;padding:4px 11px;border-radius:20px}
+  .tag.ok{background:#E7F7F0;color:var(--green)}
+  .tag.warn{background:#FCF1DF;color:#C98417}
+  .tag.bad{background:var(--red-tint);color:var(--red-dark)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+  .tile{background:var(--bg);border-radius:14px;padding:14px}
+  .tile .tv{font-family:'Plus Jakarta Sans';font-size:21px;font-weight:800}
+  .tile .tl{font-size:11px;color:var(--muted);margin-top:4px}
+  .tile .ts{font-size:10px;color:var(--faint);margin-top:2px}
+  .hours{display:flex;align-items:flex-end;gap:6px;height:118px;margin-top:4px}
+  .hours .hb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .hours .hb i{width:100%;border-radius:6px 6px 0 0;background:var(--red);opacity:.9}
+  .hours .hb.peak i{opacity:1}
+  .hours .hb span{font-size:9px;color:var(--faint);font-weight:600}
+  .mf{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+  .mfl{width:120px;flex:none;font-size:11.5px;color:var(--muted)}
+  .mfbar{height:26px;border-radius:8px;display:flex;align-items:center;padding:0 10px;min-width:46px;background:var(--red-soft)}
+  .mfbar.hi{background:var(--red)}
+  .mfv{font-size:11.5px;font-weight:700;font-family:'Plus Jakarta Sans';color:var(--red-dark)}
+  .mfbar.hi .mfv{color:#fff}
+  .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-6{grid-column:span 6}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+  .foot{text-align:center;color:var(--faint);font-size:11.5px;margin-top:22px;line-height:1.7}
+  @media(max-width:980px){.side{display:none}.kpi{grid-column:span 6}.col-8,.col-6,.col-4,.col-3{grid-column:span 12}}
+  @media(max-width:560px){.kpi,.col-3{grid-column:span 12}.flbl{width:108px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- MAIN -->
+  <main class="main">
+    <div class="top">
+      <div class="blogo">MG</div>
+      <div><h1>Voice Bot Overview</h1><div class="sub">Service appointment automation · bird's-eye view</div></div>
+      <div class="grow"></div>
+      <span class="chip demo">DEMO DATA</span>
+      <span class="chip">This month · May 2026</span>
+      <span class="chip"><span class="dot"></span> Live</span>
+    </div>
+
+    <div class="grid" id="kpis"></div>
+
+    <div class="grid">
+      <div class="card col-8"><div class="ch"><h3>Conversion funnel</h3><span class="eyebrow">outbound</span></div><div id="funnel"></div></div>
+      <div class="card col-4"><div class="ch"><h3>Call outcomes</h3></div><svg id="donut" viewBox="0 0 120 120" style="width:118px;height:118px;display:block;margin:2px auto 16px"></svg><div class="legend" id="donutLegend"></div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card col-12"><div class="ch"><h3>City-wise performance</h3><span class="link">View all cities ›</span></div>
+        <table><thead><tr><th>City</th><th style="text-align:right">Unique called</th><th style="text-align:right">Connect</th><th style="text-align:right">Bookings</th><th style="text-align:right">Conversion</th><th>Top centre</th><th>Slots</th></tr></thead><tbody id="cities"></tbody></table>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card col-8"><div class="ch"><h3>WhatsApp engagement</h3><span class="eyebrow">confirm · remind · recover</span></div><div class="tiles" id="wa"></div></div>
+      <div class="card col-4"><div class="ch"><h3>No-answer recovery</h3></div><div id="recovery"></div><div class="sub" style="font-size:11px;color:var(--faint);margin-top:8px">Unreached customers nudged to the MyMG app.</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card col-8"><div class="ch"><h3>Appointments booked</h3><span class="eyebrow">last 30 days</span></div><div id="trend"></div></div>
+      <div class="card col-4"><div class="ch"><h3>Best time to call</h3><span class="eyebrow">connect %</span></div><div class="hours" id="hours"></div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card col-6"><div class="ch"><h3>Experience &amp; quality</h3></div><div id="exp"></div></div>
+      <div class="card col-6"><div class="ch"><h3>Call mix</h3></div><div id="mix"></div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card col-6"><div class="ch"><h3>Compliance</h3><span class="eyebrow">TRAI / DLT</span></div><div class="tiles" id="compliance"></div></div>
+      <div class="card col-6"><div class="ch"><h3>System health</h3></div><div class="tiles" id="tech"></div></div>
+    </div>
+  </main>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const RED="#F04A52", RDARK="#E03B44", PINK="#F7A8AC", G1="#CDD2DA", G2="#9AA0AB";
+
+const spark=(pts,col)=>{const w=200,h=30,mn=Math.min(...pts),mx=Math.max(...pts),rng=(mx-mn)||1;
+  const p=pts.map((v,i)=>`${(i/(pts.length-1))*w},${h-((v-mn)/rng)*(h-5)-3}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;};
+
+const kpis=[
+  {lbl:"Total unique calls",val:"24,800",delta:"↑ 9.1% vs last month",cls:"up",sub:"unique customers dialed · 38,600 total dials",s:[201,208,212,218,221,226,230,235,239,243,246,248],col:RED},
+  {lbl:"Reattempted calls",val:"9,400",delta:"38% needed 2+ attempts",cls:"flat",sub:"retry logic working the redial queue",s:[78,80,82,85,88,90,91,92,93,93,94,94],col:G2},
+  {lbl:"Connected calls",val:"19,880",delta:"↑ 1.8 pts connect rate",cls:"up",sub:"80% of customers reached",s:[66,67,68,69,70,72,74,76,77,78,79,80],col:RED},
+  {red:true,lbl:"Converted",val:"8,742",delta:"↑ 12.4% vs last month",cls:"up",sub:"44% of connected · 8,510 confirmed",s:[210,224,240,255,268,272,290,301,312,322,331,338],col:"#FFFFFF"},
+];
+$("kpis").innerHTML=kpis.map(k=>{
+  if(k.loc) return `<div class="card kpi loc"><div class="lbl">${k.lbl}</div><div class="city" style="color:var(--red)">${k.city}</div><span class="pill" style="margin-top:10px">1,690 bookings</span><div class="sub">${k.sub}</div></div>`;
+  return `<div class="card kpi ${k.red?'red':''}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="delta ${k.cls}">${k.delta}</div><div class="sub">${k.sub}</div>${spark(k.s,k.col)}</div>`;
+}).join("");
+
+const funnel=[
+  ["Service-due (eligible)",30000,100,1],["Unique customers called",24800,82.7,.92],["Connected",19880,66.3,.84],
+  ["Engaged",17500,58.3,.76],["Slot offered",12600,42.0,.68],["Booked",8742,29.1,.6],["Confirmed",8510,28.4,.52],
+];
+$("funnel").innerHTML=funnel.map(f=>`<div class="frow"><div class="flbl">${f[0]}</div><div class="fbar" style="width:${Math.max(f[2],7)}%;background:${RED};opacity:${f[3]}"><span class="fv">${f[1].toLocaleString('en-IN')}</span></div><div class="fpct">${f[2]}%</div></div>`).join("");
+
+(function(){const segs=[["Connected",19880,80,RED],["No answer",3400,14,PINK],["Busy",980,4,G1],["Dropped",540,2,G2]];
+  const r=44,c=2*Math.PI*r;let off=0,circles="";
+  segs.forEach(s=>{const len=c*s[2]/100;circles+=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s[3]}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(c-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)" stroke-linecap="round"/>`;off+=len;});
+  $("donut").innerHTML=circles+`<text x="60" y="56" text-anchor="middle" fill="#212530" font-family="Plus Jakarta Sans" font-size="19" font-weight="800">80%</text><text x="60" y="73" text-anchor="middle" fill="#AAB0BC" font-size="9">connected</text>`;
+  $("donutLegend").innerHTML=segs.map(s=>`<div class="li"><span class="dot" style="background:${s[3]}"></span><span class="ln">${s[0]}</span><span class="lv">${s[1].toLocaleString('en-IN')} · ${s[2]}%</span></div>`).join("");})();
+
+$("cities").innerHTML=[
+  ["Bengaluru","4,200","82%","1,690","46%","MG Whitefield",["ok","Healthy"]],
+  ["Mumbai","3,800","79%","1,420","44%","MG Andheri",["warn","Tight"]],
+  ["Delhi NCR","3,500","81%","1,310","45%","MG Gurugram",["ok","Healthy"]],
+  ["Hyderabad","2,600","80%","1,010","45%","MG Banjara Hills",["ok","Healthy"]],
+  ["Pune","2,100","78%","760","42%","MG Baner",["ok","Healthy"]],
+  ["Chennai","1,900","77%","690","41%","MG OMR",["warn","Tight"]],
+  ["Kolkata","1,500","75%","540","39%","MG Salt Lake",["bad","Full"]],
+].map(c=>`<tr><td style="font-weight:600">${c[0]}</td><td class="num">${c[1]}</td><td class="num">${c[2]}</td><td class="num">${c[3]}</td><td class="num">${c[4]}</td><td class="ctr">${c[5]}</td><td><span class="tag ${c[6][0]}">${c[6][1]}</span></td></tr>`).join("");
+
+$("wa").innerHTML=[
+  ["8,510","Confirmations sent",""],["99.4%","Delivered",""],["93%","Read",""],
+  ["6,200","Reminders","1 day prior"],["4,920","MyMG links","no-answer / drop"],["612","Self-serve bookings","via link"],
+].map(t=>`<div class="tile"><div class="tv" style="color:${t[1].includes('Self')?RED:'#212530'}">${t[0]}</div><div class="tl">${t[1]}</div>${t[2]?`<div class="ts">${t[2]}</div>`:""}</div>`).join("");
+
+$("recovery").innerHTML=[
+  ["Unreached",4920,100,0],["MyMG link sent",4920,100,0],["Link opened",1870,38,1],["Booked via link",612,13,1],
+].map(m=>`<div class="mf"><div class="mfl">${m[0]}</div><div class="mfbar ${m[3]?'hi':''}" style="width:${Math.max(m[2],16)}%"><span class="mfv">${m[1].toLocaleString('en-IN')}</span></div></div>`).join("");
+
+(function(){const data=[228,236,231,244,252,247,261,258,270,266,279,274,288,283,295,291,286,299,305,301,312,308,318,314,322,317,326,331,328,338];
+  const w=620,h=170,pad=8,mn=Math.min(...data)-15,mx=Math.max(...data)+8,rng=mx-mn;
+  const X=i=>pad+(i/(data.length-1))*(w-2*pad),Y=v=>h-pad-((v-mn)/rng)*(h-2*pad);
+  let line=data.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  let area=`${X(0)},${h-pad} `+line+` ${X(data.length-1)},${h-pad}`;
+  $("trend").innerHTML=`<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto" preserveAspectRatio="none"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${RED}" stop-opacity="0.18"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></linearGradient></defs><polygon points="${area}" fill="url(#ag)"/><polyline points="${line}" fill="none" stroke="${RED}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(data.length-1)}" cy="${Y(data[data.length-1])}" r="4.5" fill="${RED}"/></svg>`;})();
+
+(function(){const hrs=[["9",68],["10",74],["11",78,1],["12",71],["13",64],["14",70],["15",76],["16",79,1],["17",75],["18",66],["19",61],["20",58]];
+  $("hours").innerHTML=hrs.map(h=>`<div class="hb ${h[2]?'peak':''}"><i style="height:${h[1]}%"></i><span>${h[0]}</span></div>`).join("");})();
+
+
+$("exp").innerHTML=[
+  ["Drop recovery success","81%"],["Repeat / rephrase","6.2%"],['"Is this AI?" flags',"3.1%"],
+  ["Pickup &amp; drop adoption","34%"],["Reschedule rate","9.1%"],["CSAT","4.3 / 5"],
+].map(s=>`<div class="stat"><span class="sn">${s[0]}</span><span class="sv">${s[1]}</span></div>`).join("");
+
+$("mix").innerHTML=`<div class="eyebrow" style="margin:0 0 10px">Inbound by intent</div>`+
+  [["Status",44],["Reschedule",28],["New",18],["Cancel",10]].map(c=>`<div class="hbar-row"><div class="hbar-top"><span class="n">${c[0]}</span><span class="v">${c[1]}%</span></div><div class="hbar"><i style="width:${c[1]*2}%"></i></div></div>`).join("")
+  +`<div class="eyebrow" style="margin:14px 0 10px">Language conversion</div>`+
+  [["Hindi",46],["Hinglish",45],["English",41],["Regional",38]].map(l=>`<div class="hbar-row"><div class="hbar-top"><span class="n">${l[0]}</span><span class="v">${l[1]}%</span></div><div class="hbar"><i style="width:${l[1]*2}%"></i></div></div>`).join("");
+
+$("compliance").innerHTML=[["100%","DND honoured"],["100%","Consent captured"],["100%","Within hours"],["142","Opt-outs"]]
+  .map(t=>`<div class="tile"><div class="tv" style="color:var(--green)">${t[0]}</div><div class="tl">${t[1]}</div></div>`).join("");
+
+$("tech").innerHTML=[["0.8s","Latency","target < 1s"],["99.4%","DMS API",""],["93.8%","ASR",""],["99.4%","WhatsApp",""],["99.95%","Uptime",""]]
+  .map(t=>`<div class="tile"><div class="tv" style="color:var(--green)">${t[0]}</div><div class="tl">${t[1]}</div>${t[2]?`<div class="ts">${t[2]}</div>`:""}</div>`).join("");
+</script>
+</body>
+</html>
